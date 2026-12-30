@@ -1,1 +1,154 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RENZO KIDS | Watch & Enjoy</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#080b16;color:#fff;font-family:Arial,sans-serif}
+header{height:70px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;background:#101528;position:sticky;top:0;z-index:5}
+.logo{font-size:25px;font-weight:900;color:#42d9ff;letter-spacing:2px}
+nav{display:flex;gap:20px}
+nav a{color:#ddd;text-decoration:none;font-size:14px}
+nav a:hover{color:#42d9ff}
+.search{background:#202940;border:1px solid #35435e;border-radius:20px;padding:10px 14px;color:white;width:180px}
+.hero{padding:70px 7%;min-height:330px;background:linear-gradient(90deg,#080b16 10%,#101b38dd 65%,#101b3855),linear-gradient(135deg,#172c58,#101528);display:flex;align-items:center}
+.hero-content{max-width:600px}
+.tag{color:#42d9ff;font-weight:bold;letter-spacing:3px;font-size:12px}
+h1{font-size:clamp(36px,7vw,65px);margin:15px 0}
+.hero p{color:#c1c8d8;line-height:1.7}
+.primary{background:#42d9ff;color:#07101b;border:0;padding:13px 24px;border-radius:8px;font-weight:bold;margin-top:22px;cursor:pointer}
+.section{padding:30px 6%}
+.section h2{margin-bottom:20px;font-size:22px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.filter{padding:9px 17px;border:1px solid #35435e;background:#151d31;color:white;border-radius:20px;cursor:pointer}
+.filter.active{background:#42d9ff;color:#08101a}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:20px}
+.card{background:#121a2d;border-radius:12px;overflow:hidden;cursor:pointer;transition:.2s}
+.card:hover{transform:translateY(-5px)}
+.poster{height:190px;display:flex;align-items:center;justify-content:center;font-size:58px;background:linear-gradient(145deg,#203c6a,#171b37)}
+.info{padding:12px}
+.info h3{font-size:15px;margin-bottom:7px}
+.info p{font-size:12px;color:#9ba8c1}
+.rating{color:#ffd45c;margin-top:8px;font-size:13px}
+footer{text-align:center;padding:30px;color:#8793a9;border-top:1px solid #202940;margin-top:30px}
+.modal{display:none;position:fixed;inset:0;background:#000d;z-index:10;align-items:center;justify-content:center;padding:20px}
+.modal-box{background:#151e33;padding:25px;border-radius:15px;max-width:420px;width:100%}
+.modal-box h2{margin-bottom:12px}
+.modal-box p{color:#bdc8db;line-height:1.6}
+.close{float:right;background:none;border:0;color:white;font-size:25px;cursor:pointer}
+@media(max-width:600px){nav{display:none}.search{width:135px}.hero{padding:50px 7%}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.poster{height:160px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">RENZO KIDS</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#shows">Shows</a>
+<a href="#mylist">My List</a>
+</nav>
+<input class="search" id="search" placeholder="Search shows...">
+</header>
+
+<section class="hero" id="home">
+<div class="hero-content">
+<div class="tag">YOUR FUN WORLD</div>
+<h1>PLAY. WATCH. ENJOY.</h1>
+<p>Discover a colorful world of cartoons, adventures and family entertainment. Find your next favorite show!</p>
+<button class="primary" onclick="document.getElementById('shows').scrollIntoView({behavior:'smooth'})">Explore Shows →</button>
+</div>
+</section>
+
+<section class="section" id="shows">
+<h2>Explore Shows</h2>
+<div class="filters">
+<button class="filter active" data-category="All">All</button>
+<button class="filter" data-category="Adventure">Adventure</button>
+<button class="filter" data-category="Comedy">Comedy</button>
+<button class="filter" data-category="Fantasy">Fantasy</button>
+</div>
+<div class="grid" id="catalog"></div>
+</section>
+
+<section class="section" id="mylist">
+<h2>❤️ My List</h2>
+<div class="grid" id="mylist-grid"></div>
+</section>
+
+<footer>© 2026 RENZO KIDS. Made for fun and family entertainment.</footer>
+
+<div class="modal" id="modal">
+<div class="modal-box">
+<button class="close" onclick="closeModal()">×</button>
+<h2 id="modal-title"></h2>
+<p id="modal-description"></p>
+<p id="modal-rating" class="rating"></p>
+<button class="primary" id="save-button">♡ Add to My List</button>
+</div>
+</div>
+
+<script>
+const shows=[
+{id:1,title:"Space Kids",category:"Adventure",emoji:"🚀",rating:"4.9",description:"Join a team of young explorers on exciting space adventures."},
+{id:2,title:"Funny Friends",category:"Comedy",emoji:"😂",rating:"4.8",description:"A cheerful comedy adventure full of friendship and laughter."},
+{id:3,title:"Magic World",category:"Fantasy",emoji:"🪄",rating:"4.9",description:"Discover a magical world filled with amazing surprises."},
+{id:4,title:"Dino Adventure",category:"Adventure",emoji:"🦖",rating:"4.7",description:"Travel back in time and discover the world of dinosaurs."},
+{id:5,title:"Happy Animals",category:"Comedy",emoji:"🐼",rating:"4.8",description:"Meet adorable animal friends and enjoy their funny stories."},
+{id:6,title:"Dragon Quest",category:"Fantasy",emoji:"🐉",rating:"4.9",description:"A fantasy journey with dragons, heroes and magical places."},
+{id:7,title:"Ocean Kids",category:"Adventure",emoji:"🐬",rating:"4.6",description:"Explore the ocean and meet amazing underwater creatures."},
+{id:8,title:"Little Stars",category:"Comedy",emoji:"⭐",rating:"4.7",description:"Little friends, big dreams and lots of fun."}
+];
+let selectedCategory="All";
+let myList=JSON.parse(localStorage.getItem("renzo-list")||"[]");
+let selectedShow=null;
+
+function card(show){
+return `<article class="card" onclick="openShow(${show.id})">
+<div class="poster">${show.emoji}</div>
+<div class="info"><h3>${show.title}</h3><p>${show.category}</p><div class="rating">★ ${show.rating}/5</div></div>
+</article>`;
+}
+function render(){
+const term=document.getElementById("search").value.toLowerCase();
+const filtered=shows.filter(s=>(selectedCategory==="All"||s.category===selectedCategory)&&s.title.toLowerCase().includes(term));
+document.getElementById("catalog").innerHTML=filtered.map(card).join("")||"<p>No shows found.</p>";
+const saved=shows.filter(s=>myList.includes(s.id));
+document.getElementById("mylist-grid").innerHTML=saved.map(card).join("")||"<p>Your list is empty. Add a show you like!</p>";
+}
+function openShow(id){
+selectedShow=shows.find(s=>s.id===id);
+document.getElementById("modal-title").textContent=selectedShow.emoji+" "+selectedShow.title;
+document.getElementById("modal-description").textContent=selectedShow.description;
+document.getElementById("modal-rating").textContent="★ "+selectedShow.rating+"/5  •  "+selectedShow.category;
+document.getElementById("save-button").textContent=myList.includes(id)?"✓ Added to My List":"♡ Add to My List";
+document.getElementById("modal").style.display="flex";
+}
+function closeModal(){document.getElementById("modal").style.display="none";}
+document.getElementById("save-button").onclick=()=>{
+if(!selectedShow)return;
+if(myList.includes(selectedShow.id))myList=myList.filter(id=>id!==selectedShow.id);
+else myList.push(selectedShow.id);
+localStorage.setItem("renzo-list",JSON.stringify(myList));
+openShow(selectedShow.id);
+render();
+};
+document.getElementById("search").addEventListener("input",render);
+document.querySelectorAll(".filter").forEach(button=>{
+button.onclick=()=>{
+document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+selectedCategory=button.dataset.category;
+render();
+};
+});
+document.getElementById("modal").addEventListener("click",e=>{
+if(e.target.id==="modal")closeModal();
+});
+render();
+</script>
+</body>
+</html>
+
